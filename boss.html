@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who is your boss?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom animation for the fade-in effect */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Custom style for the square aspect ratio */
+        .aspect-square-custom {
+            aspect-ratio: 1 / 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4 font-sans">
+
+    <div class="bg-white rounded-2xl shadow-xl p-8 max-w-lg w-full text-center border border-slate-200">
+        
+        <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-8 tracking-tight">
+            Who is your boss?
+        </h1>
+
+        <div class="space-y-6">
+            <button 
+                id="revealBtn"
+                onclick="showAnswer()"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-indigo-500/30 transform hover:-translate-y-1 active:translate-y-0 focus:outline-none focus:ring-4 focus:ring-indigo-300"
+            >
+                I don't know who.
+            </button>
+
+            <div id="answerContainer" class="hidden">
+                <div class="p-6 bg-indigo-50 rounded-xl border border-indigo-100 flex flex-col items-center animate-fade-in">
+                    
+                    <div class="text-center mb-4">
+                        <p class="text-base font-medium text-indigo-500">
+                            Your Boss is:
+                        </p>
+                        <p class="text-3xl font-extrabold text-indigo-700 leading-tight">
+                            Yogendra Bairad
+                        </p>
+                    </div>
+
+                    <div class="w-full max-w-xs p-2 bg-white rounded-xl shadow-lg border border-indigo-200">
+                        <img 
+                            src="boss.png" 
+                            alt="Picture of Yogendra Bairad - The Boss" 
+                            class="w-full object-cover rounded-lg aspect-square-custom" 
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showAnswer() {
+            const answerContainer = document.getElementById('answerContainer');
+            // const button = document.getElementById('revealBtn'); // Kept for reference
+            
+            // Remove hidden class
+            answerContainer.classList.remove('hidden');
+            
+            // Note: The animate-fade-in class is now applied directly to the inner div in the HTML
+            // button.style.display = 'none'; // Uncomment to hide the button
+        }
+    </script>
+</body>
+</html>
